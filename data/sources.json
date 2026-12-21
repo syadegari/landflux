@@ -1,0 +1,365 @@
+{
+  "dataset_retrival_date": "2026-12-18",
+  "requests": {
+    "06025500site": {
+      "purpose": "USGS measurements or metadata",
+      "sha256": "9e28821b5ad9212f7fbc2a674f46ea11b14dd8a97821b6021dac16294e2e58b0",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items/USGS-06025500?f=json"
+    },
+    "az.csv": {
+      "purpose": "Discharge daily",
+      "sha256": "71a605b632bee86c4c7b4544f3982b18bd4da7e06cd60f2f92172b839ddef7af",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?monitoring_location_id=USGS-09508300&parameter_code=00060&statistic_id=00003&time=2017-10-01/2021-09-30&limit=2000&f=csv"
+    },
+    "az.tif": {
+      "purpose": "Elevation",
+      "sha256": "9a9ffee24d7080e34f2be51e91653619deae46b6f98214b04e546cbc4eaf2bad",
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w112/USGS_1_n35w112.tif"
+    },
+    "azallts": {
+      "purpose": "Station coverage search",
+      "sha256": "e7c6f1da5c07395665f9072ac3b109056113e6cd00e8fec270e3fa4b1d531dce",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/time-series-metadata/items?bbox=-111.727981,34.101507,-111.468717,34.247721&parameter_code=00065,72019,62610,62611,72020,72050,62612,62613,62614,62615&limit=10000&f=csv"
+    },
+    "azatts": {
+      "post": {
+        "format": "JSON+COLUMNNAME",
+        "query_template": "SELECT m.mukey,m.muname,m.musym,a.{available_water_storage025_wta},a.{available_water_storage050_wta},a.{available_water_storage0100_wta},a.{available_water_storage0150_wta},a.brockdepmin,a.hydgrpdcd,a.drclassdcd FROM mapunit m LEFT JOIN muaggatt a ON m.mukey=a.mukey WHERE m.mukey IN (3431649,3431644,3431645,3431648,3431646)"
+      },
+      "purpose": "Map unit attributes",
+      "sha256": "e9ae2bc332695c6efa65fd9511870a6cae2d38d6010e9a0b059fbfc1553503fe",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest"
+    },
+    "azcatchmentsp": {
+      "purpose": "Local catchment boundaries",
+      "sha256": "df0e155cd47d1355540c5194cb6c3d1bc864949c3b477186cb904fe740f9184b",
+      "url": "https://api.water.usgs.gov/fabric/pygeoapi/collections/catchmentsp/items?f=json&limit=1000&bbox=-111.722581,34.106509,-111.473714,34.242722"
+    },
+    "azepa0": {
+      "purpose": "EPA StreamCat NLCD 2019, canal and dam screening",
+      "sha256": "607d04b7c151ecc2370f8246c038b234b9d338559e56a02076e1da6680540423",
+      "url": "https://api.epa.gov/StreamCat/streams/metrics?name=pctbl2019,pctconif2019,pctcrop2019,pctdecid2019,pctgrs2019,pcthay2019,pcthbwet2019,pctice2019,pctmxfst2019,pctow2019,pctshrb2019,pcturbhi2019,pcturblo2019,pcturbmd2019,pcturbop2019,pctwdwet2019,damdens,canaldens&comid=20437386,20437262,20437302,20438338,20437306,20437250,20438352,20437348,20437230,20437224,20437282,20437346,20437420,20437352,20437332,20437418,20437430,20437378,20437466,20438376&aoi=cat&showpctfull=true"
+    },
+    "azflow": {
+      "purpose": "Outlet NHDPlus ID",
+      "sha256": "3e7b6a484cc8c86d0c3f301e445c08a2115d77f050e5d2d7d927c83607687672",
+      "url": "https://api.water.usgs.gov/nldi/linked-data/nwissite/USGS-09508300?f=json"
+    },
+    "azgb2": {
+      "purpose": "GAGES-II basin",
+      "sha256": "ec41eb60e2c609f226ead769f877960775ab6aaf764290abe34fdb7b8c101c62",
+      "url": "https://api.water.usgs.gov/fabric/pygeoapi/collections/gagesii-basins/items/09508300?f=json"
+    },
+    "azhorizon": {
+      "post": {
+        "format": "JSON+COLUMNNAME",
+        "query": "SELECT m.mukey, c.cokey, c.compname,c.comppct_r,c.compkind,c.majcompflag,h.hzdept_r,h.hzdepb_r,h.sandtotal_r,h.silttotal_r,h.claytotal_r,h.awc_r,h.ksat_r,h.dbthirdbar_r,h.om_r FROM mapunit m JOIN component c ON m.mukey=c.mukey LEFT JOIN chorizon h ON h.cokey=c.cokey WHERE m.mukey IN (3431649,3431644,3431645,3431648,3431646)"
+      },
+      "purpose": "Components and horizons",
+      "sha256": "0c4df5a55aa9c383ce48216c3b0972b6a4912535499b7f684ba73a2b9b0988dc",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest"
+    },
+    "azlegend": {
+      "post": {
+        "format": "JSON+COLUMNNAME",
+        "query": "SELECT m.mukey,l.areasymbol,l.areaname,s.saversion,s.saverest FROM mapunit m JOIN legend l ON m.lkey=l.lkey JOIN sacatalog s ON l.areasymbol=s.areasymbol WHERE m.mukey IN (3431646,3431648,3431649)"
+      },
+      "purpose": "Soil survey provenance",
+      "sha256": "d2a3f7039d8ec1e4a39faa1e3a2a18173ecc6b9eaa5ea32e3997af06d3f9377b",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest"
+    },
+    "aznet": {
+      "purpose": "USGS upstream selection",
+      "sha256": "5f265f010feda457688af2097d9a8bca3f0caca6d85d477edca4b014f631c26f",
+      "url": "https://api.water.usgs.gov/nldi/linked-data/nwissite/USGS-09508300/navigation/UT/flowlines?distance=200&f=json"
+    },
+    "aznhdflowline_network": {
+      "purpose": "NHDPlus V2 reaches",
+      "sha256": "18fd8b83c08bd37fbe32cbf1266e28e9cb86a5775e2a3cb19f405c1827bfcf52",
+      "url": "https://api.water.usgs.gov/fabric/pygeoapi/collections/nhdflowline_network/items?f=json&limit=1000&bbox=-111.722581,34.106509,-111.473714,34.242722"
+    },
+    "azsite": {
+      "purpose": "Gauge metadata",
+      "sha256": "8b6a2665c394bb6fd374626945495885a683ed52e2349bac571e24a822c5ea3e",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items/USGS-09508300?f=json"
+    },
+    "azsoil": {
+      "post": {
+        "format": "JSON+COLUMNNAME",
+        "query": "SELECT mukey, mupolygongeo.STAsText() AS wkt FROM mupolygon WHERE mupolygongeo.STIntersects(geometry::STGeomFromText('POLYGON ((-111.47571259757186 34.10850858564338, -111.47571259757186 34.240722959696136, -111.7205826820995 34.240722959696136, -111.7205826820995 34.10850858564338, -111.47571259757186 34.10850858564338))',4326)) = 1"
+      },
+      "purpose": "Soil map polygons",
+      "sha256": "70accbeb75c2d9672f341f0059c85f60d4c23433dcbe18e7d41bc3c7d532c9e2",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest"
+    },
+    "azstageweek": {
+      "purpose": "Stage event",
+      "sha256": "0dd529d0cb59082b3ecf6a75889beb0bd03d9b6de90900244cfda70f7f26fbe3",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-09508300&parameter_code=00065&time=2020-02-04T00:00:00Z/2020-02-10T23:59:59Z&limit=2000&f=csv"
+    },
+    "ca.csv": {
+      "purpose": "Discharge daily",
+      "sha256": "141e53e8f3f8eb2c86e138f8f4565af0ff6e0470a1ea2d1687daa0ceb3113a98",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?monitoring_location_id=USGS-11264500&parameter_code=00060&statistic_id=00003&time=2017-10-01/2021-09-30&limit=2000&f=csv"
+    },
+    "ca.tif": {
+      "purpose": "Elevation",
+      "sha256": "6feeb8326af904f3a2b794405b957d1b85c12d519ed03b480f8adae76679edc8",
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n38w120/USGS_1_n38w120.tif"
+    },
+    "caallts": {
+      "purpose": "Station coverage search",
+      "sha256": "f866c0ba4d2da1bb32bdfa02db8b87cfc86994dc43a00a27a194d1004835b2da",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/time-series-metadata/items?bbox=-119.609214,37.578952,-119.242349,37.856151&parameter_code=00065,72019,62610,62611,72020,72050,62612,62613,62614,62615&limit=10000&f=csv"
+    },
+    "caatts": {
+      "post": {
+        "format": "JSON+COLUMNNAME",
+        "query_template": "SELECT m.mukey,m.muname,m.musym,a.{available_water_storage025_wta},a.{available_water_storage050_wta},a.{available_water_storage0100_wta},a.{available_water_storage0150_wta},a.brockdepmin,a.hydgrpdcd,a.drclassdcd FROM mapunit m LEFT JOIN muaggatt a ON m.mukey=a.mukey WHERE m.mukey IN (466379,466386,1540354,466388,2230068,466338,1475985,466347,466890,1540900,466349,1487471,2230065,466369,1541834,466373,466371,2230067,466385,466381,466376,466378,466892,1476716,1542453,2230069,1542321,1541831,1542466,466372,2230043,1542486,1486440,1542320,466335,466893,466357,1542450,466384,1486461,466858,2230071,466339,466382,466352,1487331,466389,1542310,1476718,466375,1541852,466353,1541783,1542311,466383,466891,466348,1542445,466883,1541859,466350,1542447,1487078,466857,1542452,1487336,466853,1487341,1486435,1540884,1542309,466377,1540893,466895,1542308,466365,466340,1542449,466364,466336,1476226,466344,466859,466367,2230008,466370,2230063,1475655,466387)"
+      },
+      "purpose": "Map unit attributes",
+      "sha256": "a28697379bd54ef0df4b2652d0d01a3027d2acbe4b2e8ebf858dab1e0be0b63c",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest"
+    },
+    "cacatchmentsp": {
+      "purpose": "Local catchment boundaries",
+      "sha256": "14d2c73f9692a13a0754c178d863ea566a1c8c4aaabff1491052bb7cfa1797c9",
+      "url": "https://api.water.usgs.gov/fabric/pygeoapi/collections/catchmentsp/items?f=json&limit=1000&bbox=-119.604216,37.584717,-119.247349,37.851151"
+    },
+    "caepa0": {
+      "purpose": "EPA StreamCat NLCD 2019, canal and dam screening",
+      "sha256": "46a3d6b4d41e527f5b6c19f90005d0a0d38aeb7a2e27a4ccd56e9a23a2edd0d0",
+      "url": "https://api.epa.gov/StreamCat/streams/metrics?name=pctbl2019,pctconif2019,pctcrop2019,pctdecid2019,pctgrs2019,pcthay2019,pcthbwet2019,pctice2019,pctmxfst2019,pctow2019,pctshrb2019,pcturbhi2019,pcturblo2019,pcturbmd2019,pcturbop2019,pctwdwet2019,damdens,canaldens&comid=21609533,21609651,21609541,21609735,21609523,21609733,21609769,21609521,21609555,21609861,21609773,21609559,21609939,21609877,21609775,21609805,21609557,21609561,21609967,21609999,21609787,21609765,21609923,21609859,21609547,21610051,21610025,21609803,21609785,21609875,21609869,21610695,21610693,21609949,21609941,21609909,21609867,21610697,21609513,21610711,21610713,21610705,21610703,21609677,21609511,21609985,21610047,21610039,21609973,21609807,21609817,21609617,21609501,21610057,21610045,21610907,21610719,21610033,21609945,21609835&aoi=cat&showpctfull=true"
+    },
+    "caepa120": {
+      "purpose": "EPA StreamCat NLCD 2019, canal and dam screening",
+      "sha256": "792a5a16d0c2ac52830b55e628a810d4654051c763a1cea442906ffe91ef7613",
+      "url": "https://api.epa.gov/StreamCat/streams/metrics?name=pctbl2019,pctconif2019,pctcrop2019,pctdecid2019,pctgrs2019,pcthay2019,pcthbwet2019,pctice2019,pctmxfst2019,pctow2019,pctshrb2019,pcturbhi2019,pcturblo2019,pcturbmd2019,pcturbop2019,pctwdwet2019,damdens,canaldens&comid=21609223,21609595,21609649,21609705,21609833,21609411,21609409,21610687,21609401,21610883,21610799,21610797,21610823,21609371,21609369,21610785,21609365,21609367,21609691,21609757,21609899,21609337,21609339,21610783,21610767,21610775,21609689,21609711,21610897,21610759,21610765,21609429,21609357,21609395,21609845,21609749,21609261,21609321,21610787,21610769,21609925,21609947,21609747,21609771,21610761,21609257,21609259,21609441,21610771,21610825,21609725,21609727,21609995,21609823,21609301,21610885,21610789,21609363,21609957,21609699&aoi=cat&showpctfull=true"
+    },
+    "caepa180": {
+      "purpose": "EPA StreamCat NLCD 2019, canal and dam screening",
+      "sha256": "db9591e287d2c55169ca66309894148a5be25ca93aad3ee56c52f36ef77b3032",
+      "url": "https://api.epa.gov/StreamCat/streams/metrics?name=pctbl2019,pctconif2019,pctcrop2019,pctdecid2019,pctgrs2019,pcthay2019,pcthbwet2019,pctice2019,pctmxfst2019,pctow2019,pctshrb2019,pcturbhi2019,pcturblo2019,pcturbmd2019,pcturbop2019,pctwdwet2019,damdens,canaldens&comid=21609697,21610837,21609853,21609943,21610887,21610791,21610777,21609737,21609695,21610895,21610833,21610835,21609825,21609813,21609971,21609953,21610689,21610773,21610821,21610801,21609979,21610839,21609855,21609887,21610919,21610013,21610007,21609381,21609753,21610793,21610795,21610913,21609989,21610903,21610827,21610843,21610779,21610817,21609579,21609581,21610917,21609897,21610049,21609399,21610815,21610893,21610891,21610909,21610889,21610813,21609721,21609719,21609729,21610811,21610819,21609703,21609715,21610899,21610809,21609679&aoi=cat&showpctfull=true"
+    },
+    "caepa240": {
+      "purpose": "EPA StreamCat NLCD 2019, canal and dam screening",
+      "sha256": "94fd5d8bcbd1fce5df4a7c8aa56c5faa41bebe3cddd9ac44e2d1059cfa3a08c7",
+      "url": "https://api.epa.gov/StreamCat/streams/metrics?name=pctbl2019,pctconif2019,pctcrop2019,pctdecid2019,pctgrs2019,pcthay2019,pcthbwet2019,pctice2019,pctmxfst2019,pctow2019,pctshrb2019,pcturbhi2019,pcturblo2019,pcturbmd2019,pcturbop2019,pctwdwet2019,damdens,canaldens&comid=21610807,21610805,21609653,21610803,21609605&aoi=cat&showpctfull=true"
+    },
+    "caepa60": {
+      "purpose": "EPA StreamCat NLCD 2019, canal and dam screening",
+      "sha256": "b3dba851b71478cbdb4f33bb6ae336f4228cbe6abbde26347225703a3bd07edd",
+      "url": "https://api.epa.gov/StreamCat/streams/metrics?name=pctbl2019,pctconif2019,pctcrop2019,pctdecid2019,pctgrs2019,pcthay2019,pcthbwet2019,pctice2019,pctmxfst2019,pctow2019,pctshrb2019,pcturbhi2019,pcturblo2019,pcturbmd2019,pcturbop2019,pctwdwet2019,damdens,canaldens&comid=21609669,21609475,21610063,21610081,21610831,21610129,21610727,21610061,21610127,21610905,21609841,21609819,21609457,21610681,21610841,21610845,21610005,21610161,21610141,21610189,21610085,21610921,21609879,21609839,21609713,21609479,21609359,21609361,21610079,21610083,21610927,21610923,21610929,21610915,21610901,21609647,21609483,21609331,21609329,21609317,21609319,21610781,21609255,21609253,21609305,21609303,21609487,21609249,21609247,21609231,21609235,21609573,21609485,21610757,21610755,21609599,21609657,21610683,21610685,21609229&aoi=cat&showpctfull=true"
+    },
+    "caflow": {
+      "purpose": "Outlet NHDPlus ID",
+      "sha256": "0a8e438422c8013d20f608c56e63ccd1e1d66797698e64a4f5505fdc8342baff",
+      "url": "https://api.water.usgs.gov/nldi/linked-data/nwissite/USGS-11264500?f=json"
+    },
+    "cagb2": {
+      "purpose": "GAGES-II basin",
+      "sha256": "ad5a554660261404ab112e15d01f6c8696cf82159e31eb6a7e6b881274ce857a",
+      "url": "https://api.water.usgs.gov/fabric/pygeoapi/collections/gagesii-basins/items/11264500?f=json"
+    },
+    "cahorizon": {
+      "post": {
+        "format": "JSON+COLUMNNAME",
+        "query": "SELECT m.mukey, c.cokey, c.compname,c.comppct_r,c.compkind,c.majcompflag,h.hzdept_r,h.hzdepb_r,h.sandtotal_r,h.silttotal_r,h.claytotal_r,h.awc_r,h.ksat_r,h.dbthirdbar_r,h.om_r FROM mapunit m JOIN component c ON m.mukey=c.mukey LEFT JOIN chorizon h ON h.cokey=c.cokey WHERE m.mukey IN (466379,466386,1540354,466388,2230068,466338,1475985,466347,466890,1540900,466349,1487471,2230065,466369,1541834,466373,466371,2230067,466385,466381,466376,466378,466892,1476716,1542453,2230069,1542321,1541831,1542466,466372,2230043,1542486,1486440,1542320,466335,466893,466357,1542450,466384,1486461,466858,2230071,466339,466382,466352,1487331,466389,1542310,1476718,466375,1541852,466353,1541783,1542311,466383,466891,466348,1542445,466883,1541859,466350,1542447,1487078,466857,1542452,1487336,466853,1487341,1486435,1540884,1542309,466377,1540893,466895,1542308,466365,466340,1542449,466364,466336,1476226,466344,466859,466367,2230008,466370,2230063,1475655,466387)"
+      },
+      "purpose": "Components and horizons",
+      "sha256": "f92641d8f1e2d7863dac96009c74960ed21be966f0aa608cab610dc65c8c7abe",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest"
+    },
+    "calegend": {
+      "post": {
+        "format": "JSON+COLUMNNAME",
+        "query": "SELECT m.mukey,l.areasymbol,l.areaname,s.saversion,s.saverest FROM mapunit m JOIN legend l ON m.lkey=l.lkey JOIN sacatalog s ON l.areasymbol=s.areasymbol WHERE m.mukey IN (1475655,1475985,1476226,1476716,1476718,1486435,1486440,1486461,1487078,1487331,1487336,1487341,1487471,1540354,1540884,1540893,1540900,1541783,1541831,1541834,1541852,1541859,1542309,1542310,1542320,1542321,1542445,1542447,1542449,1542452,1542453,1542466,2230063,2230065,2230067,2230068,2230071,466335,466336,466338,466339,466340,466344,466347,466348,466349,466350,466352,466353,466357,466364,466365,466375,466378,466379,466381,466382,466383,466384,466389)"
+      },
+      "purpose": "Soil survey provenance",
+      "sha256": "0c0fd89cbb2b66437ac8de2b9e8d1fbb137454bfd399ab47f892b94c42f1a588",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest"
+    },
+    "canet": {
+      "purpose": "USGS upstream selection",
+      "sha256": "25a339ab43af04cc1e0a8ccb7081867d7113282289da2f234543a326ae5574ee",
+      "url": "https://api.water.usgs.gov/nldi/linked-data/nwissite/USGS-11264500/navigation/UT/flowlines?distance=200&f=json"
+    },
+    "canhdflowline_network": {
+      "purpose": "NHDPlus V2 reaches",
+      "sha256": "c14b587908ea008c7e4646233b72614caca28866a709cf7a3f0cd5bd8021bd87",
+      "url": "https://api.water.usgs.gov/fabric/pygeoapi/collections/nhdflowline_network/items?f=json&limit=1000&bbox=-119.604216,37.584717,-119.247349,37.851151"
+    },
+    "casite": {
+      "purpose": "Gauge metadata",
+      "sha256": "03088fe797c6f54d2d026b341f5c15055058dab8e7e775b0870a8fee737c9ded",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items/USGS-11264500?f=json"
+    },
+    "casoil": {
+      "post": {
+        "format": "JSON+COLUMNNAME",
+        "query": "SELECT mukey, mupolygongeo.STAsText() AS wkt FROM mupolygon WHERE mupolygongeo.STIntersects(geometry::STGeomFromText('POLYGON ((-119.24934878453766 37.58671623474805, -119.24934878453766 37.84915101732696, -119.60221606206645 37.84915101732696, -119.60221606206645 37.58671623474805, -119.24934878453766 37.58671623474805))',4326)) = 1"
+      },
+      "purpose": "Soil map polygons",
+      "sha256": "c46eb5dacbe910be5438331e97a8207d60c80b8a5041ec121845429c36b6ad1d",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest"
+    },
+    "castageweek": {
+      "purpose": "Stage event",
+      "sha256": "13a401841b5adcddef9fdf30cc1e425f5fb953911f31bb577225e2a4fa1d13e1",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-11264500&parameter_code=00065&time=2020-02-04T00:00:00Z/2020-02-10T23:59:59Z&limit=2000&f=csv"
+    },
+    "event.csv": {
+      "purpose": "USGS measurements or metadata",
+      "sha256": "9b7b5bdfe052e0557a873965e4abb497ef74e232a5cdf785704422c6b0100282",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-03497300&parameter_code=00060&time=2020-02-04T00:00:00Z/2020-02-10T23:59:59Z&limit=2000&f=csv"
+    },
+    "mtgw": {
+      "purpose": "USGS measurements or metadata",
+      "sha256": "a41ea313f642627a851a22d8899d523d9deae3f429974921500545c2538ada8e",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-453136112420301&parameter_code=72020&time=2011-05-01T00:00:00Z/2011-07-31T23:59:59Z&limit=10000&f=csv"
+    },
+    "mtq": {
+      "purpose": "USGS measurements or metadata",
+      "sha256": "ed54af229c787a20c1d7a1d1bb35127f9bc7d6bcb2ec99a9723f310f443562bf",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-06025500&parameter_code=00060&time=2011-05-01T00:00:00Z/2011-07-31T23:59:59Z&limit=10000&f=csv"
+    },
+    "mtstage": {
+      "purpose": "USGS measurements or metadata",
+      "sha256": "b43dede0543998e489ed515c98dc669e062ae743ad1444da33e376438c82bd8c",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-06025500&parameter_code=63158&time=2011-05-01T00:00:00Z/2011-07-31T23:59:59Z&limit=10000&f=csv"
+    },
+    "mtwellsite": {
+      "purpose": "USGS measurements or metadata",
+      "sha256": "af807002ee29242f94dcf9a5c2ff2ffbaa0e6fe3ae247bc8c217e2dbeb46047c",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items/USGS-453136112420301?f=json"
+    },
+    "tn.csv": {
+      "purpose": "Discharge daily",
+      "sha256": "a15cd4eed487fed72d6b634151835a7eb8d1b4be69627c5b15531ac53018b0cc",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?monitoring_location_id=USGS-03497300&parameter_code=00060&statistic_id=00003&time=2017-10-01/2021-09-30&limit=2000&f=csv"
+    },
+    "tn.tif": {
+      "purpose": "Elevation",
+      "sha256": "11d4009100c1d712c19fb28f23b6c757fef1ebbba4d79ff33e30df7116128775",
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w084/USGS_1_n36w084.tif"
+    },
+    "tnallts": {
+      "purpose": "Station coverage search",
+      "sha256": "cba7fa89c6319ec4993abee69ce7cda1246e9d1fe6bf21d9231694850f1160aa",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/time-series-metadata/items?bbox=-83.785051,35.546804,-83.457421,35.715686&parameter_code=00065,72019,62610,62611,72020,72050,62612,62613,62614,62615&limit=10000&f=csv"
+    },
+    "tnatts": {
+      "post": {
+        "format": "JSON+COLUMNNAME",
+        "query_template": "SELECT m.mukey,m.muname,m.musym,a.{available_water_storage025_wta},a.{available_water_storage050_wta},a.{available_water_storage0100_wta},a.{available_water_storage0150_wta},a.brockdepmin,a.hydgrpdcd,a.drclassdcd FROM mapunit m LEFT JOIN muaggatt a ON m.mukey=a.mukey WHERE m.mukey IN (553599,561371,1899461,553583,1899450,1899459,562516,1899446,3244641,553586,1899545,3205095,1899438,1899560,557241,1899470,553575,1899443,1899551,529678,1899550,1899440,529704,1899548,1899468,562518,1899463,1899472,3205097,529689,553559,1899530,529677,553577,529691,1899557,1899566,1899579,557498,1899581,553543,529670,1899546,529703,3244653,3244646,529705,1899471,529710,529694,1899442,529709,3244647,553572,557502,553570,1899552,529692,643408,1899507,553561,1899434,3244649,1899441,1899458,553574,553542,1899444,553584,3244643,553580,1899469,1899539,3244645,1899480,1899520,562517,3244648,3244652,529679,1899504,1899559,1899509,1899522,553581,1899549,3244642,3205096,553554,557309,553536,1883755,529711,553541,553540,1899508,1883779,1899556,1899506,529707,1899567,529693,3244650,1899511,529697,1899445,1899491,3244651,553539,553571,558609,1899553,553556,529702,1899538,518558,1899436,529682,529695,1899519,1899439,3244644,1899540,553585,553590,1899580)"
+      },
+      "purpose": "Map unit attributes",
+      "sha256": "d755ae50550decfb32881c442be6261660913bb8e24e9df60dac792748670646",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest"
+    },
+    "tncatchmentsp": {
+      "purpose": "Local catchment boundaries",
+      "sha256": "d20c79eac0af64f6c1a94e9b18e47d56793505c5c7472dcba9fd43b3e8332342",
+      "url": "https://api.water.usgs.gov/fabric/pygeoapi/collections/catchmentsp/items?f=json&limit=1000&bbox=-83.779687,35.552276,-83.46272,35.710682"
+    },
+    "tnepa0": {
+      "purpose": "EPA StreamCat NLCD 2019, canal and dam screening",
+      "sha256": "2d915031d57b5dc8d6c8a7a3e8baff51e9dddb39e376fff7e001a141ea4da7a6",
+      "url": "https://api.epa.gov/StreamCat/streams/metrics?name=pctbl2019,pctconif2019,pctcrop2019,pctdecid2019,pctgrs2019,pcthay2019,pcthbwet2019,pctice2019,pctmxfst2019,pctow2019,pctshrb2019,pcturbhi2019,pcturblo2019,pcturbmd2019,pcturbop2019,pctwdwet2019,damdens,canaldens&comid=22130697,22130707,22130695,22130741,22130797,22130715,22130693,22130765,22130775,22130823,22130795,22130633,22130657,22130825,22130811,22130839,22130863,22130805,22130793,22130653,22130651,22130853,22130867,22130813,22130819,22130847,22130865,22130789,22130787,22130727,22130647,22130875,22130891,22130829,22130859,22130871,22130845,22130877,22130923,22130737,22130723,22130611,22130669,22130879,22130913,22131205,22130835,22130881,22130873,22130943,22130931,22130949,22130939,22130753,22130779,22130583,22130581,22130649,22131201,22130925&aoi=cat&showpctfull=true"
+    },
+    "tnepa120": {
+      "purpose": "EPA StreamCat NLCD 2019, canal and dam screening",
+      "sha256": "126a7f7a02ce8889f145e8f2c10c0e12909d884ea279038f3d785129a77874a5",
+      "url": "https://api.epa.gov/StreamCat/streams/metrics?name=pctbl2019,pctconif2019,pctcrop2019,pctdecid2019,pctgrs2019,pcthay2019,pcthbwet2019,pctice2019,pctmxfst2019,pctow2019,pctshrb2019,pcturbhi2019,pcturblo2019,pcturbmd2019,pcturbop2019,pctwdwet2019,damdens,canaldens&comid=22130965,22130963,22130935,22130937,22130955,22130953,22130893,22130903,22130971,22130957,22131213,22131211,22130909,22130911,22130919,22130921,22130961,22130959,22130933,22130947,22130969,22131217,22131215&aoi=cat&showpctfull=true"
+    },
+    "tnepa60": {
+      "purpose": "EPA StreamCat NLCD 2019, canal and dam screening",
+      "sha256": "e8e6f795abccdb92e14a78bbdc27a44e113036f1e5401464f9c6b89823f000d1",
+      "url": "https://api.epa.gov/StreamCat/streams/metrics?name=pctbl2019,pctconif2019,pctcrop2019,pctdecid2019,pctgrs2019,pcthay2019,pcthbwet2019,pctice2019,pctmxfst2019,pctow2019,pctshrb2019,pcturbhi2019,pcturblo2019,pcturbmd2019,pcturbop2019,pctwdwet2019,damdens,canaldens&comid=22130901,22130851,22130895,22130889,22130941,22130771,22130689,22130951,22130945,22131207,22130905,22130757,22130687,22130745,22130703,22130809,22130785,22130781,22130685,22130665,22130691,22130629,22130681,22130679,22130621,22130619,22130663,22130661,22130675,22130701,22130709,22130719,22130725,22130803,22130729,22130833,22130869,22130777,22130783,22130827,22130831,22130841,22130837,22130883,22130843,22130887,22130899,22130907,22130849,22130915,22130897,22130857,22130861,22130927,22130967,22130917,22130929,22130855,22131209,22130885&aoi=cat&showpctfull=true"
+    },
+    "tnflow": {
+      "purpose": "Outlet NHDPlus ID",
+      "sha256": "cd98daa951840fb7b61c6ea22d7f46fe6a97df6074d45704aa19dd16d2d3d683",
+      "url": "https://api.water.usgs.gov/nldi/linked-data/nwissite/USGS-03497300?f=json"
+    },
+    "tngb2": {
+      "purpose": "GAGES-II basin",
+      "sha256": "f9dce934c2eac8a14edb0fed8d5482360be69f063774916338a8551c65ec9ec6",
+      "url": "https://api.water.usgs.gov/fabric/pygeoapi/collections/gagesii-basins/items/03497300?f=json"
+    },
+    "tnhorizon": {
+      "post": {
+        "format": "JSON+COLUMNNAME",
+        "query": "SELECT m.mukey, c.cokey, c.compname,c.comppct_r,c.compkind,c.majcompflag,h.hzdept_r,h.hzdepb_r,h.sandtotal_r,h.silttotal_r,h.claytotal_r,h.awc_r,h.ksat_r,h.dbthirdbar_r,h.om_r FROM mapunit m JOIN component c ON m.mukey=c.mukey LEFT JOIN chorizon h ON h.cokey=c.cokey WHERE m.mukey IN (553599,561371,1899461,553583,1899450,1899459,562516,1899446,3244641,553586,1899545,3205095,1899438,1899560,557241,1899470,553575,1899443,1899551,529678,1899550,1899440,529704,1899548,1899468,562518,1899463,1899472,3205097,529689,553559,1899530,529677,553577,529691,1899557,1899566,1899579,557498,1899581,553543,529670,1899546,529703,3244653,3244646,529705,1899471,529710,529694,1899442,529709,3244647,553572,557502,553570,1899552,529692,643408,1899507,553561,1899434,3244649,1899441,1899458,553574,553542,1899444,553584,3244643,553580,1899469,1899539,3244645,1899480,1899520,562517,3244648,3244652,529679,1899504,1899559,1899509,1899522,553581,1899549,3244642,3205096,553554,557309,553536,1883755,529711,553541,553540,1899508,1883779,1899556,1899506,529707,1899567,529693,3244650,1899511,529697,1899445,1899491,3244651,553539,553571,558609,1899553,553556,529702,1899538,518558,1899436,529682,529695,1899519,1899439,3244644,1899540,553585,553590,1899580)"
+      },
+      "purpose": "Components and horizons",
+      "sha256": "dcd55a88b3e04a3114efbc41377835736b8ad998d2efdb4577337fe0cda21626",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest"
+    },
+    "tnlegend": {
+      "post": {
+        "format": "JSON+COLUMNNAME",
+        "query": "SELECT m.mukey,l.areasymbol,l.areaname,s.saversion,s.saverest FROM mapunit m JOIN legend l ON m.lkey=l.lkey JOIN sacatalog s ON l.areasymbol=s.areasymbol WHERE m.mukey IN (1883779,1899545,1899546,1899549,3244641,3244642,3244643,3244644,3244645,3244646,3244647,3244648,3244649,3244650,3244651,3244652,3244653,518558,529682,529689,529705,529710,553536,553540,553541,553542,553543,553554,553556,553559,553561,553570,553572,553574,553575,553577,553580,553581,553583,553584,553585,553586,553590,553599,557241,557309,557498,557502,558609,643408)"
+      },
+      "purpose": "Soil survey provenance",
+      "sha256": "8886d7ba646cc1a97c39bcf801b7343cde0f6ad735d82980fc5fb2007f508dd4",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest"
+    },
+    "tnnet": {
+      "purpose": "USGS upstream selection",
+      "sha256": "e2a83751a00ebf1beff006ee26ebe037c97e1a5e141718d930fecdd44b68258b",
+      "url": "https://api.water.usgs.gov/nldi/linked-data/nwissite/USGS-03497300/navigation/UT/flowlines?distance=200&f=json"
+    },
+    "tnnhdflowline_network": {
+      "purpose": "NHDPlus V2 reaches",
+      "sha256": "47f298ec3f7f6f69a7e723d183defee1efb97ff0c3585ed70e0aa10f26226cfd",
+      "url": "https://api.water.usgs.gov/fabric/pygeoapi/collections/nhdflowline_network/items?f=json&limit=1000&bbox=-83.779687,35.552276,-83.46272,35.710682"
+    },
+    "tnsite": {
+      "purpose": "Gauge metadata",
+      "sha256": "02b2fb58d31aec2e65c62d32c5d01a54e2a2461aa0357622a4d099f3969de473",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items/USGS-03497300?f=json"
+    },
+    "tnsoil": {
+      "post": {
+        "format": "JSON+COLUMNNAME",
+        "query": "SELECT mukey, mupolygongeo.STAsText() AS wkt FROM mupolygon WHERE mupolygongeo.STIntersects(geometry::STGeomFromText('POLYGON ((-83.4647197902546 35.554275015833326, -83.4647197902546 35.7086826200962, -83.77768661703489 35.7086826200962, -83.77768661703489 35.554275015833326, -83.4647197902546 35.554275015833326))',4326)) = 1"
+      },
+      "purpose": "Soil map polygons",
+      "sha256": "55066c14d164c4b6654e41af214dcd0d724f0826df9bdcedf7b3e304c0da0488",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest"
+    },
+    "tnstageweek": {
+      "purpose": "Stage event",
+      "sha256": "0dbc47bf62ee198d898e502aadcb6db2984370fe3c7594a06bc106f599f8c553",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-03497300&parameter_code=00065&time=2020-02-04T00:00:00Z/2020-02-10T23:59:59Z&limit=2000&f=csv"
+    },
+    "tnwelldaily": {
+      "purpose": "USGS measurements or metadata",
+      "sha256": "d535ac5185e01d63ff2054fc500636be896648872027d60b3926882e1131157b",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?monitoring_location_id=USGS-353922083345600&parameter_code=72019&statistic_id=00003&time=2017-10-01/2021-09-30&limit=2000&f=csv"
+    },
+    "tnwellevent": {
+      "purpose": "USGS measurements or metadata",
+      "sha256": "58ccc991014a24def2731daf662248ebd97b585b1d9c474e3e36a978d983f22d",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-353922083345600&parameter_code=72019&time=2020-02-04T00:00:00Z/2020-02-10T23:59:59Z&limit=2000&f=csv"
+    },
+    "tnwellsite": {
+      "purpose": "USGS measurements or metadata",
+      "sha256": "c9b234ad77b2b817e9a278e07892fbe173e357962bbf876a4d634cb1028b0d6c",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items/USGS-353922083345600?f=json"
+    }
+  },
+  "weather": {
+    "archives": [
+      "2017.zarr",
+      "2018.zarr",
+      "2019.zarr",
+      "2020.zarr",
+      "2021.zarr"
+    ],
+    "chunks": "aorc_sha256.txt",
+    "description": "SHA256 of retrieved compressed chunks. The source keys include variable, UTC block and grid tile indices. Coordinate chunks described in the accompanying CSV files.",
+    "store": "https://noaa-nws-aorc-v1-1-1km.s3.amazonaws.com/"
+  }
+}

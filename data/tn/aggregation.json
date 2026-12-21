@@ -1,0 +1,13 @@
+{
+  "P_mm_4yr_UTC": 7968.301250126408,
+  "peak_grid_mm": 57.00000084936619,
+  "peak_zone_mm": 48.14423370361328,
+  "wettest_hour_utc": "2018-06-28T12:00:00",
+  "basin_peak_mm": 20.445750089196306,
+  "grid_max_at_peak_mm": 28.500000424683094,
+  "zone_max_at_peak_mm": 27.624996185302734,
+  "max_basin_1h_err_mm": 1.6391277313232422e-07,
+  "max_basin_1h_err_K": 7.680068222271075e-06,
+  "temperature_rmse_K": 0.662401973780546,
+  "precipitation_fraction_changing_phase_at_0C": 0.0026513027420328114
+}

@@ -1,0 +1,22 @@
+{
+  "P_mm_4yr_UTC": 3504.1513377644715,
+  "peak_grid_mm": 34.400000512599945,
+  "peak_zone_mm": 23.53257179260254,
+  "wettest_hour_utc": "2018-04-07T17:00:00",
+  "basin_peak_mm": 16.79799680984242,
+  "grid_max_at_peak_mm": 22.70000033825636,
+  "zone_max_at_peak_mm": 20.074966430664062,
+  "max_basin_1h_err_mm": 7.344836916445274e-08,
+  "max_basin_1h_err_K": 9.078128869077773e-06,
+  "temperature_rmse_K": 0.9098881222594157,
+  "precipitation_fraction_changing_phase_at_0C": 0.03630290852432697,
+  "review": {
+    "field": "air_temperature",
+    "cell": 559,
+    "time_utc": "2021-07-12T00:00:00Z",
+    "native_K": 318.9,
+    "zone": 28,
+    "zone_K": 305.01154,
+    "action": "Unusually warm source cell retained. Check against independent measurements before interpreting heat extremes."
+  }
+}
