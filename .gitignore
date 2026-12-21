@@ -1,0 +1,4 @@
+/build*/
+/output*/
+/.codex-render/
+__pycache__/
