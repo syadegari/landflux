@@ -8,37 +8,58 @@ The research opportunity is to test three ideas together. Can parameters transfe
 
 ## Planned milestones and acceptance tests
 
+Keep the serial land model runnable at every milestone. Use the same physical calculations in serial and parallel runs. Add each operating mode behind a separate test so that a change in routing, scheduling or feedback can be evaluated in isolation.
+
+| Planned mode | Inputs and exchange | Acceptance test |
+|---|---|---|
+| Land only | Weather and land properties, with optional hourly runoff export | Preserve the current two-layer daily and annual budgets for all three basins. |
+| River only | Network and saved hourly lateral inflows | Reproduce one-way discharge and channel storage without rerunning land physics or requiring observations. |
+| One-way coupling | Pass land runoff directly to the river in memory | Match the land-only states and the river-only replay for the same initial conditions. |
+| Two-way coupling | Exchange water between channels and connected banks at each coupling interval | Account for every transfer in both modules. Recover the one-way baseline when feedback is switched off. |
+
 ### 1. Establish a serial river model
 
 Start with Little River. Build a directed graph from the downstream and secondary links in the `reaches` dataset in `tables.h5`. Check for cycles, duplicate identifiers, missing destinations and paths that fail to reach the gauge. Derive a topological ordering and retain channels with no local contributing area. Test chains, confluences and bifurcations independently.
 
 Use one linear reservoir per reach. Start with travel time equal to length divided by an assumed velocity of 1 m/s. Integrate storage analytically for uniform hourly inflow. Route all upstream flow along the primary branch by default, retain local input on both branches and allow a configurable diversion fraction. Verify conservation for zero, partial and complete diversions. Write daily mean discharge by reach, outlet flow, channel storage and a river water budget.
 
+Check a one-hour pulse against the analytical release and remaining storage in a single reach. Then split a pulse 75/25 and rejoin the branches. At every step, cumulative outlet volume plus the change in channel storage must equal cumulative lateral input. Test a dry network and a reach with no local inflow.
+
 ### 2. Connect land and river in one direction
 
 Convert hourly local runoff depths to cubic metres using contributing area. Allocate each volume once using weights that sum to one. The land module will own snow, canopy, soil and groundwater. The river module will own channel storage. Begin with no external inflow and free outflow at the gauge.
 
-Support three experiments. Run both modules in memory, export hourly land volumes to a versioned file with explicit units, or run the river module independently from that file. Identify catchments by COMID and times by the UTC hour ending each interval. Reject inconsistent units, identifiers, ordering or timestamps. Require the same results for replay and in-memory transfer, nonnegative storage and annual imbalance below 0.01% of precipitation including channel storage. Save daily and annual budgets for each module and the combined system.
+For offline replay, store local inflow in a versioned NetCDF file as double-precision cubic metres per interval, indexed by COMID and the UTC hour ending each interval. Keep file handling in Python. Reject inconsistent units, identifiers, ordering or timestamps. Test a round trip with different write and read block sizes, including 23- and 25-hour local days.
+
+Save daily and annual budgets for each module and the combined system. Track lateral input, outlet volume, mean discharge and channel storage separately. In the combined budget, cancel internal transfers and include changes in all stores. Require nonnegative storage and an absolute annual residual no larger than the greater of 0.01% of incoming water or 10⁻⁸ mm over the basin. Check all 12 basin-years.
 
 ### 3. Evaluate discharge independently
 
 Run all three basins without supplying observed discharge to the model. Reserve water year 2018 for warm-up and compare initially empty and full soil stores. Score the next 1,096 days before tuning. Preserve gauge calendars, gaps, reported zeros and estimate flags. Produce daily comparison tables, monthly hydrographs and a separate hourly flood report.
 
-- Report duration-weighted volume bias, daily Kling–Gupta efficiency (2009), recession ratios on observed falling limbs and zero-flow days. Test whether groundwater release sustains flow too long in Arizona.
-- For the Tennessee flood, integrate the four quarter-hour intervals in each hour using trapezoids. Require both endpoints and all interior observations. Compare peak magnitude and signed timing error on complete hours.
+- Report duration-weighted volume bias, daily Kling–Gupta efficiency (2009) and observed and simulated zero-flow days. Compare median ratios of consecutive daily flows on days when observed flow falls and remains positive. Count estimated observations, identify warm-up dates and leave undefined scores missing. Test the scoring code with exact matches, doubled flows and missing observations.
+- For the Tennessee flood, integrate the four quarter-hour intervals in each hour using trapezoids. Require both endpoints and all interior observations. Compare peak magnitude and signed timing error on the 165 complete hours.
+- In Arizona, test whether groundwater release sustains flow through observed dry periods. In California, separate errors in seasonal snowmelt timing from errors in annual runoff volume.
 - Outlet records alone cannot identify internal routing errors. Investigate nested gauges downstream of Townsend and at Pohono Bridge on the Merced. Check drainage boundaries and record overlap before expanding the domains. Use longer independent records for climate and extreme-event comparisons.
 
 ### 4. Study workstation parallelism
 
-Introduce shared-memory multithreading with OpenMP and separate thread counts for land and river work. Distribute independent land columns. For downstream routing, compare topological levels, tributary partitions and tasks scheduled as upstream inputs become available. Sum tributaries in a fixed order. Test processing a local day of hourly values per reach to reduce synchronization when there is no feedback.
+Use OpenMP on a single workstation. Allow independent thread counts for the two modules, including either module running serially.
 
-Generate synthetic networks alongside the real basins. Begin with a balanced 32,767-reach tree, then vary main-stem length, tributary sizes, split frequency and per-reach cost. Measure the critical path and worker idle time. Compare graph decomposition and load balancing on equal and unequal workloads.
+- **Land.** Distribute independent columns across threads. Keep each column's hourly updates in time order and combine basin totals in a fixed order. Compare static and dynamic scheduling as soil depth, layer count and snow cover change the cost of each column.
+- **River.** Route independent reaches at the same topological level concurrently. Compare this with partitioning the graph by tributary and scheduling tasks as soon as upstream inputs arrive. Sum parent contributions in COMID order. For one-way routing, compare hourly synchronization with processing one local day of hourly values per reach. Verify that both schedules give identical hourly flows and final storage.
 
-Require reproducible daily results across serial, threaded and offline runs. Repeat runs of the same release build at 1, 2, 4 and 8 threads where available. Record hardware, compiler, median wall time, peak memory, input and output time, and time in each module. Include a mixed configuration with serial routing to measure overhead on small basins.
+Generate synthetic networks in memory alongside the real basins. Start with a balanced 32,767-reach tree and 16 days of staggered hourly inflows. Vary main-stem length, tributary sizes, split frequency and per-reach cost. Compare equal reach counts with partitions weighted by measured work. Record the longest dependency chain, work per thread, time waiting at barriers and the number of links crossing partitions. Check conservation after each day.
+
+Within one release build, require identical hourly outlet flows and daily land, reach and river values across serial, threaded and offline runs. Benchmark each module separately and the full four-year workflow including evaluation. Take the median of at least three warm-cache runs at 1, 2, 4 and 8 threads where available. Record hardware, compiler, wall time, peak memory, input and output time, speedup and parallel efficiency. Include threaded land with serial routing to find when synchronization outweighs the benefit on small basins.
 
 ### 5. Advance land physics and regionalization
 
-Solve the surface energy balance with distinct vegetation and bare-soil fractions, dynamic surface resistance and root uptake. Develop configurable soil layers, Richards flow, heat diffusion, freeze–thaw and a multilayer snow energy balance. Check water and energy closure and snow timing before fitting parameters.
+**Arbitrary soil layers.** Let users specify any positive number of layers through strictly increasing depth boundaries. Preserve the 0–25 cm and 25–100 cm setup as the default. Integrate mapped soil horizons over each layer by depth overlap. Account for bedrock, unmapped depths and non-soil areas explicitly. Store moisture, temperature, root fractions and hydraulic properties by layer. Report storage and interlayer fluxes with their depths and units.
+
+First generalize the existing water balance and reproduce the two-layer results. Exercise one, two, four and irregularly spaced layers under dry, saturated, frozen and intense-rainfall conditions. Check storage bounds, cancellation of fluxes across shared interfaces and whole-column conservation. Compare progressively finer grids on the same soil profile to quantify sensitivity to vertical resolution.
+
+**Coupled heat and water transport.** Solve the surface energy balance with distinct vegetation and bare-soil fractions, dynamic surface resistance and root uptake. Introduce Richards flow, heat diffusion, freeze–thaw and a multilayer snow energy balance in separate steps. Check water and energy closure and snow timing before fitting parameters.
 
 Derive parameters from soil and vegetation descriptors across resolutions. Test [parameter transfer](https://gmd.copernicus.org/articles/15/859/2022/) against native and aggregated precipitation, snow timing, evaporation and runoff. Use multi-objective calibration and hold out a basin. A good outlet fit can hide errors in the partition of water on land.
 
@@ -52,7 +73,9 @@ Compare the reservoir baseline with kinematic and diffusive wave solvers. Obtain
 
 Replace baseflow transfer on hydraulically connected banks with a single [head-dependent exchange](https://pubs.usgs.gov/sir/2012/5062/section4.html). When stage exceeds groundwater head, water can enter the bank. As the river falls, stored water can drain back. Limit each transfer by available water and receiving capacity, debit and credit the same volume and record exchange explicitly. Let water-table changes influence roots through capillary rise. Revisit the synchronization interval when feedback is active.
 
-Begin with controlled rising and falling stages, disconnected dry beds and timestep refinement. Use the Montana observations for a reach-scale experiment. Then compare one-way and two-way runs under identical weather and parameters against independent stage and well measurements. The difficult part is separating bank storage from rainfall-driven recharge while conserving water across unequal land and river units.
+Synchronize both modules before either advances past the next exchange time. Compare explicit exchange with iteration within the interval when feedback is strong. Halve the coupling interval and check convergence of exchanged volume, peak stage and soil moisture. Test equal heads, controlled rising and falling stages, disconnected dry beds and unequal land and river areas.
+
+Use the Montana observations for a reach-scale experiment. Then compare one-way and two-way runs under identical weather and parameters against independent stage and well measurements. The difficult part is separating bank storage from rainfall-driven recharge while conserving water across unequal land and river units.
 
 ## Prototype observations and inputs
 
