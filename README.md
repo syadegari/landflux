@@ -70,3 +70,9 @@ The run fails if the absolute annual residual exceeds the larger of 0.01% of pre
 - Infiltration decreases as the upper layer wets. Assumed rates for soil groups A through D are 25, 12, 5 and 2 mm/h respectively. Dual groups with D use 2 mm/h and soils with an unspecified group use 8 mm/h. Areas without mapped soil storage contribute direct runoff. Wet soil generates nonlinear interflow. Deep drainage feeds a groundwater store with a 30-day release timescale.
 
 These parameter choices are uncalibrated. Tests exercise snowmelt, moisture limits, runoff, storage bounds, input coverage and water conservation across the three basins.
+
+## License
+
+The Landflux source code and original documentation are released under the [MIT License](LICENSE).
+
+The accompanying datasets retain their respective source-specific licenses and reuse terms. See [Data provenance and reuse](data/README.md#provenance-and-reuse) for attribution, modifications and redistribution information.
